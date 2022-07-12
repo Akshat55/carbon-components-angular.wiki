@@ -1,9 +1,10 @@
 ## Major changes
-- Angular project has been updated from v7 to v12. Going forward only angular versions v12 and above will be supported. Due to this, we have enabled ivy compilation engine partially - partially due to npm.
+Angular project has been updated from v7 to v12. Going forward only angular versions v12 and above will be supported. Due to this, we have enabled ivy compilation engine partially - partially due to npm.
 	- With this change, angular switches from `node-sass` to `sass` (dart)
 - IE is no longer supported, hence IE specific keys ('Down', 'Esc', 'Up', etc.) & conditions have been removed
 - Peer dependency now lists `@carbon/styles` package instead of `carbon-components`
 	- All class prefixes within components have been updated from `bx--` to `cds--`
+
 ## Changelog
 Please note that components, that have not been listed have not been changed or have simply gone through a css class update (prefix)
 
@@ -19,8 +20,8 @@ Please note that components, that have not been listed have not been changed or 
 		- Button directive no longer supports assitive text (tooltips for icon), hence `hasAssistiveText`, `assistiveTextPlacement`, `assistiveTextAlignment` input properties have been removed, if you use these options, please remove.
 		- By making the button expressive (`isExpressive` to `true`), sizes `sm` (small) & `md` (medium) will not be assigned, instead predefined expressive sizing will be used.
 	- #### Icon button (New)
-		- With the changes to tooltip, standalone icon buttons have been separated into a new component. The component covers most of the use cases, but for some of you, you may need to create your own custom ibm-icon-button component. To do that, a `BaseIconButton` component has been created to help you get started.
-		- You will be able to pass in attributes & `global` classes.
+		- With the changes to tooltip, standalone icon buttons have been separated into a new component. The component covers most of the use cases, but some may need to create a custom ibm-icon-button component. To do that, a `BaseIconButton` component has been created to help you get started.
+		- You will be able to pass in attributes & `global` classes, see storybook & docs for examples.
 - #### Checkbox
 	- `CheckboxChange` class has been removed.
 	- `change` output binding has been removed, instead use the `checked` two-way binding.
@@ -61,6 +62,9 @@ Please note that components, that have not been listed have not been changed or 
 		- View documentation for more information.
 	- #### Row
 		- `leftGutter`, `rightGutter`, & `condensed` input have been removed as they are not supported in v11.
+		  :LOGBOOK:
+		  CLOCK: [2022-07-09 Sat 19:08:28]
+		  :END:
 	- #### Column
 		- New css grid input properties, view documentation.
 - #### Input (Directive)
@@ -76,8 +80,7 @@ Please note that components, that have not been listed have not been changed or 
 	- Notification components have been updated to be more accessible out of the box. `inline-notification` (default) & `toast` have the role attribute set to `status` by default, with additional role options of `log` & `alert`.
 	- For notifications requiring actions, use the new `ActionableNotification` component, which has the role attribute set to `alertdialog`.
 	- `info-square` & `warning-alt` types have been added to all notification variants (inline, toast, actionable).
-	- For all notifications, vertical margin have been removed. You can update the container styles to use appropriate spacing.
-		- NOW Lol they created a `stack` component that literally vertically or horizontally stacks & spaces.... I can create this... but like why?
+	- For all notifications, vertical margin have been removed. You can assign the container the new `ibmStack` layout directive to evenly space the notifications.
 	- Due to role changes, `toast` & `inline-notification`, no longer support interactive elements (Links, additional buttons, etc.). It is still possible to pass in buttons if you use templates, however, it is highly recommended you should switch to the new `actionable-notification` component.
 		- #### Actionable-notification (New)
 			- Supports interactive elements.
@@ -112,9 +115,9 @@ Please note that components, that have not been listed have not been changed or 
 			- No longer accepts `xl` value for `size`, instead use `lg`.
 	- Custom component `style` have been removed.
 - #### Slider
-- Now applies disabled styling to label/helper text.
-	- All `size` classes are now applied, including `md` (default).
-		- No longer accepts `xl` value for `size`, instead use `lg`.
+	- Now applies disabled styling to label/helper text.
+		- All `size` classes are now applied, including `md` (default).
+			- No longer accepts `xl` value for `size`, instead use `lg`.
 - #### Structured List
 	- Improved accessibility, styles are now applied to row on `focus` event.
 - #### Table
@@ -148,14 +151,22 @@ Please note that components, that have not been listed have not been changed or 
 	- `ToggleChange` class is now removed
 	- `skeleton` input property has been removed (Toggle no longer supports skeleton)
 	- `change` event has been removed, now use `checkedChange` (Same as checkbox output)
-- #### Toggletip
 - #### Tooltip
-	- #### Tooltip Definition
-- #### Tooltip Ellipses - Removed
-	- Use tooltip instead (View storybook)
+	- Tooltips no longer support interactive content, use `Toggletip` for such situations. The API for tooltip has been updated & the component has been rewritten to use the `Popover` component/directive.
+	- Unlike previously, triggers are now predefined for all types of tooltip.
+		- `Tooltip` opens on mouseenter (or programmatically)
+		- `Tooltip definition` opens on mouse click (or programmatically)
+		- `Toggletip` opens on mouse click (or programmatically)
+	- API has been simplified to
+	- #### Icon Tooltip - `ibm-tooltip-icon` (Removed)
+		- Due to accessibility issues, this component has been removed.
+		- You can use the new `Icon Button` component as a replacement.
+	- #### Tooltip Ellipses - Removed
+		- Use tooltip instead (View storybook example)
 - #### UI Shell
 	- #### Header Action (`ibm-header-action`)
 		- Now uses icon buttons component, additional property bindings have been added to customize experience.
 	- #### Panel
 		- Css classes have been updated (Not just the prefix)
--
+
+Let us know if you run into any issues with the update on Slack :) We have a few things in the work to improve documentation & storybook experience.
