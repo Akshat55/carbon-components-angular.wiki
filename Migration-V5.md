@@ -4,10 +4,8 @@ Angular project has been updated from v7 to v12. Going forward only angular vers
 - IE is no longer supported, hence IE specific keys ('Down', 'Esc', 'Up', etc.) & conditions have been removed
 - Peer dependency now lists `@carbon/styles` package instead of `carbon-components`
 	- All class prefixes within components have been updated from `bx--` to `cds--`
-
 ## Changelog
 Please note that components, that have not been listed have not been changed or have simply gone through a css class update (prefix)
-
 - #### Accordion
 	- Added new input properties:
 		- `disable` - prevents accordion item from being expanded.
@@ -62,9 +60,6 @@ Please note that components, that have not been listed have not been changed or 
 		- View documentation for more information.
 	- #### Row
 		- `leftGutter`, `rightGutter`, & `condensed` input have been removed as they are not supported in v11.
-		  :LOGBOOK:
-		  CLOCK: [2022-07-09 Sat 19:08:28]
-		  :END:
 	- #### Column
 		- New css grid input properties, view documentation.
 - #### Input (Directive)
@@ -104,7 +99,13 @@ Please note that components, that have not been listed have not been changed or 
 - #### Progress Indicator
 	- Tooltips are no longer supported in V11.
 		- Use secondary label.
-	- Icons have been updated (No changes are required on users end).
+	- Icons have been updated
+	- Step interface has had some major changes to better manage state
+		- `text` has been changed to `label`
+		- `optionalText` is now `secondaryLabel`
+		- `state` has been removed, instead we have created 2 additional properties `complete` & `invalid` that accept boolean values
+		- `Current` state is now managed via `current` (index in array) input property. All steps preceding `current` are set to `complete` (Complete set to true) & following is set to `incomplete` (complete set to false).
+		- Additionally, icons are now displayed in the following weighted order `current` ->  `invalid` -> `complete` -> `incomplete`
 - #### Search
 	- Toolbar search is deprecated & removed in Carbon V11. (Wrapping `ibm-search` in `div.cds--toolbar`)
 	- All `size` classes are now applied, including `md` (default).
@@ -163,10 +164,12 @@ Please note that components, that have not been listed have not been changed or 
 		- You can use the new `Icon Button` component as a replacement.
 	- #### Tooltip Ellipses - Removed
 		- Use tooltip instead (View storybook example)
+
+	- Certain input properties (auto-align) aren't available in V11 & will be available soon.
 - #### UI Shell
 	- #### Header Action (`ibm-header-action`)
 		- Now uses icon buttons component, additional property bindings have been added to customize experience.
 	- #### Panel
 		- Css classes have been updated (Not just the prefix)
-
-Let us know if you run into any issues with the update on Slack :) We have a few things in the work to improve documentation & storybook experience.
+		  
+		  Let us know if you run into any issues with the update on Slack :) We have a few things in the work to improve documentation & storybook experience.
