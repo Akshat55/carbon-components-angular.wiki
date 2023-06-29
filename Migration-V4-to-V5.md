@@ -7,8 +7,82 @@ Ivy is here! Angular project has been updated from v7 to v14. Going forward only
 - Peer dependencies now list `@carbon/styles` instead of `carbon-components` package.
 	- To get started with dart sass, checkout the `@carbon/styles` [documentations](https://github.com/carbon-design-system/carbon/blob/main/packages/styles/docs/sass.md#using-the-grid).
 	- All class prefixes within components have been updated from `bx--` to `cds--`, an abbreviation of **C**arbon **D**esign **S**ystem.
-- All component and directive prefixes have been changed from `ibm` to `cds`. We still support `ibm` prefix, but we plan on deprecating it before v6. We recommend teams move to `cds` prefix for CCA.
 
+
+## @Carbon/icons-angular
+We have officially deprecated the `@carbon/icons-angular` package in favor of [@carbon/icons](https://www.npmjs.com/package/@carbon/icons). You'll now see a deprecation notice when you run your install scripts. 
+
+@carbon/icons is the main icons package for Carbon Design System, hence you'll get updates as soon as they are made. Additionally, the unpacked size is significantly lower, 38MB compared to 148MB.
+
+To get started with @carbon/icons check out the
+[code sandbox demo](https://codesandbox.io/s/gracious-diffie-7khcp3?file=/src/app/app.module.ts).
+
+There are comments added to files to guide you through the usage. The relevant files to look at are:
+
+- [app.module.ts](https://codesandbox.io/s/gracious-diffie-7khcp3?file=/src/app/app.module.ts)
+- [app.component.html](https://codesandbox.io/s/gracious-diffie-7khcp3?file=/src/app/app.component.html)
+- [typings.d.ts](https://codesandbox.io/s/gracious-diffie-7khcp3?file=/src/typings.d.ts)
+
+
+## Common changes
+
+#### Size prop (breaking change)
+- Carbon 11 aims to add consistency in sizing options for all relevant components. In v4, we offered `sm`, `md`, `xl`. This has been updated to `sm`, `md`, `lg`.
+- Form components no longer accepts `xl` value for size, instead use `lg`.  
+
+Old:
+```html
+<ibm-date-picker size="xl"></ibm-date-picker>
+```
+
+New:
+```html
+<cds-date-picker size="lg"></cds-date-picker>
+```
+
+#### Component/directive prefix update
+- All component and directive prefixes have been changed from `ibm` to `cds`. This change is made to better align with carbon-design-system github organization.
+- We still support `ibm` prefix, but we plan on deprecating it before v6. We recommend teams move to `cds` prefix for CCA.
+
+Old:
+```html
+<ibm-date-picker></ibm-date-picker>
+<svg ibmIcon="fade" size="16"></svg>
+```
+
+New:
+```html
+<cds-date-picker></cds-date-picker>
+<svg cdsIcon="fade" size="16"></svg>
+```
+
+#### Theme prop
+- `theme` property is now deprecated for all relevant component. Instead, we recommend you start start using the new [cdsLayer](#layer) directive to apply light/dark theme.
+
+Old:
+```html
+<ibm-date-picker theme="light"></ibm-date-picker>
+<ibm-select theme="light">...</ibm-select>
+```
+
+New:
+```html
+<!-- The following code will apply `light` theme to all supported components in the div -->
+<div cdsLayer>
+	<cds-date-picker></cds-date-picker>
+	<cds-select>...</cds-select>
+</div>
+```
+
+* Dark theme is the default value for the theme property. If you need to set the theme to `dark`, you can pass `0` or `2`.
+
+```html
+<!-- The following code will apply `dark` theme to all supported components in the div -->
+<div cdsLayer="0">
+	<cds-date-picker></cds-date-picker>
+	<cds-select>...</cds-select>
+</div>
+```
 
 
 ## Changelog
@@ -26,6 +100,7 @@ Components not listed have minimal changes and should not effect your migration.
 		- `size` types have been updated to be consistent with other components. We longer supports `normal` value, instead use `md`. A new size option has also been added `2xl`. Hence, following size options can now be used: `sm`, `md` (default), `lg`, `xl`, `2xl`.
 		- `type` (Button type), no longer accepts `toolbar-action` as a value as it was not used in v4.
 		- Button directive no longer supports assistive text (tooltips for icon), hence `hasAssistiveText`, `assistiveTextPlacement`, `assistiveTextAlignment` input properties have been removed, if you use these options switch to Icon button.
+
 	- #### Icon button (New)
 
         <table>
@@ -38,13 +113,10 @@ Components not listed have minimal changes and should not effect your migration.
 
         ```html
 		<button
-			[ibmButton]="ibmButton"
-			[size]="size"
 			[iconOnly]="true"
 			[hasAssistiveText]="true"
-			[assistiveTextPlacement]="assistiveTextPlacement"
-			[assistiveTextAlignment]="assistiveTextAlignment"
-			(click)="click($event)">
+			assistiveTextPlacement="top"
+			assistiveTextAlignment="left">
 			<svg class="bx--btn__icon" ibmIcon="copy" size="16"></svg>
 			<span class="bx--assistive-text">Icon description</span>
 		</button>
@@ -54,21 +126,11 @@ Components not listed have minimal changes and should not effect your migration.
         <td>
 
         ```html
+		<!-- `assistiveTextPlacement` & `assistiveTextAlignment` 
+		have been combined to a single input -->
         <cds-icon-button
-			buttonId="icon-btn1"
-			type="button"
-			[kind]="kind"
-			[size]="size"
-			[align]="align"
-			[buttonNgClass]="buttonNgClass"
-			[buttonAttributes]="buttonAttributes"
-			[disabled]="disabled"
-			description="Icon Description"
-			(click)="onClick($event)"
-			(mouseenter)="onMouseEnter($event)"
-			(mouseleave)="onMouseleave($event)"
-			(focus)="onFocus($event)"
-			(blur)="onBlur($event)">
+			align="top-left"
+			description="Icon description">
 			<svg class="cds--btn__icon" cdsIcon="copy" size="16"></svg>
         </cds-icon-button>
         ```
@@ -77,16 +139,66 @@ Components not listed have minimal changes and should not effect your migration.
         </tr>
         </table>
         
+		- You can use `align` property to set the alignment & placement of the assistive text.
 		- With the changes to tooltip, standalone icon buttons have been separated into a new component. The component covers most of the use cases, but you may need to create a custom icon button. To do so, a `BaseIconButton` component has been created to help you get started.
 		- You *will* be able to pass in attributes & `global` classes, see storybook & docs for examples.
 
 - #### Checkbox
 	- `CheckboxChange` class has been removed.
-	- `change` output binding has been removed, instead use the `checked` which supports two-way binding.
+	- `change` output binding has been removed, instead use the `checkedChange`.
+	- `checked` now supports two-way binding.
+		<table>
+        <tr>
+        <th>Old:</th>
+        <th>New:</th>
+        </tr>
+
+        <tr>
+        <td>
+
+        ```html
+		<ibm-checkbox (change)="change($event)">
+			Checkbox
+		</ibm-checkbox>
+        ```
+
+        </td>
+        <td>
+
+        ```html
+		<cds-checkbox (checkedChange)="change($event)">
+			Checkbox
+		</cds-checkbox>
+        ```
+
+        </td>
+        </tr>
+
+		<tr>
+        <td>
+
+        ```html
+		<ibm-checkbox (change)="change($event)">
+			Checkbox
+		</ibm-checkbox>
+        ```
+
+        </td>
+        <td>
+
+        ```html
+		<!-- double bind -->
+		<cds-checkbox [(checked)]="checked">
+			Checkbox
+		</cds-checkbox>
+        ```
+
+        </td>
+        </tr>
+        </table>
 	- `size` and `nested` are no longer supported input properties, they were not used in v4 - remove them.
 	- `aria-label` input is now renamed too `ariaLabel` to avoid assigning aria property to component tag.
 	- `aria-labelledby` input is now renamed to `ariaLabelledby` to avoid assigning aria property to component tag.
-
 	    <table>
         <tr>
         <th>Old:</th>
@@ -97,8 +209,6 @@ Components not listed have minimal changes and should not effect your migration.
 
         ```html
 		<ibm-checkbox
-			checked=""
-			(change)=""
 			aria-label=""
 			aria-labelledby="">
 			Checkbox
@@ -110,8 +220,6 @@ Components not listed have minimal changes and should not effect your migration.
 
         ```html
 		<cds-checkbox
-			[(checked)]="checked"
-			(checkedChange)="onChange($event)"
 			ariaLabel=""
 			ariaLabelledby="">
 			Checkbox
@@ -130,37 +238,9 @@ Components not listed have minimal changes and should not effect your migration.
 
 - #### Combobox
 	- Now applies disabled styling to label/helper text.
-	- All `size` classes are now applied, including `md` (default).
-		- No longer accepts `xl` value for `size`, instead use `lg`.
-	- `theme` has been marked as deprecated, use `cdsLayer` instead.
-		<table>
-        <tr>
-        <th>Old:</th>
-        <th>New:</th>
-        </tr>
-        <tr>
-        <td>
-
-        ```html
-		<ibm-combo-box theme="light">
-			<ibm-dropdown-list></ibm-dropdown-list>
-		</ibm-combo-box>
-        ```
-
-        </td>
-        <td>
-
-        ```html
-		<div cdsLayer>
-			<cds-combo-box>
-				<cds-dropdown-list></cds-dropdown-list>
-			</cds-combo-box>
-		</div>
-        ```
-
-        </td>
-        </tr>
-        </table>
+	- All `size` classes are applied, including `md` (default).
+		- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 
 - #### Content Switcher
 	- `theme` property wasn't used and has been removed, if you passed this property, remove it.
@@ -171,39 +251,13 @@ Components not listed have minimal changes and should not effect your migration.
 
 - #### Datepicker Input
 	- Now applies disabled styling to label/helper text.
-	- All `size` classes are now applied, including `md` (default).
-		- No longer accepts `xl` value for `size`, instead use `lg`.
-	- `theme` has been marked as deprecated, use `cdsLayer` instead.
-		<table>
-        <tr>
-        <th>Old:</th>
-        <th>New:</th>
-        </tr>
-        <tr>
-        <td>
-
-        ```html
-		<ibm-date-picker size="xl" theme="light"></ibm-date-picker>
-        ```
-
-        </td>
-        <td>
-
-        ```html
-		<div cdsLayer>
-			<cds-date-picker size="lg"></cds-date-picker>
-		</div>
-        ```
-
-        </td>
-        </tr>
-        </table>
+	- All `size` classes are applied, including `md` (default).
+		- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 
 - #### Date Picker
 	- Custom styling has been removed. If you have used `.dayContainer` css class to target the component,  use the component selector. 
 	- `pattern` input has been renamed to `inputPattern` for more clarity.
-	- No longer accepts `xl` value for `size`, instead use `lg`.
-	-  `theme` has been marked as deprecated, use `cdsLayer` instead.
 		<table>
         <tr>
         <th>Old:</th>
@@ -213,10 +267,8 @@ Components not listed have minimal changes and should not effect your migration.
         <td>
 
         ```html
-		<ibm-date-picker
-			pattern="pattern"
-			size="xl"
-			theme="light">
+		<ibm-date-picker 
+			pattern="pattern">
 		</ibm-date-picker>
         ```
 
@@ -224,17 +276,17 @@ Components not listed have minimal changes and should not effect your migration.
         <td>
 
         ```html
-		<div cdsLayer>
-			<ibm-date-picker
-				inputPattern="pattern"
-				size="lg">
-			</ibm-date-picker>
-		</div>
+		<ibm-date-picker 
+			inputPattern="pattern">
+		</ibm-date-picker>
         ```
 
         </td>
         </tr>
         </table>
+	- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
+
 
 - #### Dialog
 	- `closeAll` function in `dialog.service.ts` has been removed, use the static `DialogService.closeAll` function instead.
@@ -321,72 +373,48 @@ Components not listed have minimal changes and should not effect your migration.
 
 - #### Dropdown
 	- Now applies disabled styling to label/helper text.
-	- All `size` classes are now applied, including `md` (default).
-		- No longer accepts `xl` value for `size`, instead use `lg`.
+	- All `size` classes are applied, including `md` (default).
+		- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
 	- `value` input has been removed, use `itemValueKey` instead.
-	- `theme` has been marked as deprecated, use `cdsLayer` instead.
-		<table>
-        <tr>
-        <th>Old:</th>
-        <th>New:</th>
-        </tr>
-        <tr>
-        <td>
-
-        ```html
-		<ibm-dropdown theme="light" size="xl">
-			<ibm-dropdown-list></ibm-dropdown-list>
-		</ibm-dropdown>
-        ```
-
-        </td>
-        <td>
-
-        ```html
-		<div cdsLayer>
-			<cds-dropdown size="lg">
-				<cds-dropdown-list></cds-dropdown-list>
-			</cds-dropdown>
-		</div>
-        ```
-
-        </td>
-        </tr>
-        </table>
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 
 - ##### File Uploader
 	- `invalidTitle` is a new optional file item attribute, use it to add a summary of the invalid message.
 	- The button `size` type is now consistent with button directive, `normal` is no longer an acceptable size option.  Use `sm`, `md`, or `lg`.
+	<table>
+	<tr>
+	<th>Old:</th>
+	<th>New:</th>
+	</tr>
+	<tr>
+	<td>
+
+	```html
+	<ibm-file-uploader size="normal">
+		...
+	</ibm-file-uploader>
+	```
+
+	</td>
+	<td>
+
+	```html
+		<cds-file-uploader size="lg">
+			...
+		</cds-file-uploader>
+	```
+
+	</td>
+	</tr>
+	</table>
+
 	- You can now set the `size` of the file item (`sm`, `md`, `lg` (default)) of the file item.
-		<table>
-        <tr>
-        <th>Old:</th>
-        <th>New:</th>
-        </tr>
-        <tr>
-        <td>
-
-        ```html
-		<ibm-file-uploader size="normal">
-		</ibm-file-uploader>
-        ```
-
-        </td>
-        <td>
-
-        ```html
-			<cds-file-uploader size="lg">
-			</cds-file-uploader>
-        ```
-
-        </td>
-        </tr>
-        </table>
 
 - #### Grid/Row/Columns
 	- #### Grid
 		- Now supports css grid, set `useCssGrid` to `true` to enable. Enabling css grid will automatically update columns to css grid classes. CSS Grid is the default grid enabled by carbon styles.
 		- Import the grid variant in your `styles.scss` to get started. We strongly recommend taking a look at the storybook examples to see the new grid options.
+
 		<table>
         <tr>
         <th>Old:</th>
@@ -419,8 +447,10 @@ Components not listed have minimal changes and should not effect your migration.
 
 	- #### Row
 		- `leftGutter`, `rightGutter`, & `condensed` input have been removed as they are not supported in v11. If you are using these props, remove them.
+
 	- #### Column
 		- New css grid input properties, view Storybook to see the new changes.
+
 - ##### i18n
 	- We've removed strings that aren't used in any components.
 
@@ -429,43 +459,12 @@ Components not listed have minimal changes and should not effect your migration.
 
 - #### Label
 	- Now applies disabled styling to label/helper text.
-	- `theme` is now marked as deprecated, instead use `cdsLayer` component. This change applies to both `cdsText` & `cdsTextArea`  directives
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead. This change applies to both `cdsText` & `cdsTextArea` directives
 	- `labelState` has been input property has now been removed in `cds-label` component, remove it.
 	- ##### Input (Directive)
-		- All `size` classes are now applied, including `md` (default). No longer accepts `xl` value for `size`, instead use `lg`.
-		<table>
-        <tr>
-        <th>Old:</th>
-        <th>New:</th>
-        </tr>
-        <tr>
-        <td>
+		- All `size` classes are applied, including `md` (default).
+		- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
 
-        ```html
-		<ibm-label>
-			Label
-			<input ibmText theme="light" size="xl"/>
-		</ibm-label>
-        ```
-
-        </td>
-        <td>
-
-        ```html
-		<!-- You can continue to use `cds-label` wrapper but going forward
-		we recommend you switch to `cds-text-label` or`cds-text-area`
-		wrapper to have more control of upcoming features -->
-		<div cdsLayer>
-			<cds-label>
-				Label
-				<input cdsText size="lg"/>
-			</cds-label>
-		</div>
-        ```
-
-        </td>
-        </tr>
-        </table>
 
 - #### Layer
 	- A directive that applies layering style to the element it is applied to. This component is an alternative way to apply `light` & `dark` theme to components. You'll notice that going forward, `theme` input has been marked as deprecated for _**most**_ components.
@@ -501,35 +500,9 @@ Components not listed have minimal changes and should not effect your migration.
 			- Interactive elements should **NOT** be used with this component.
 
 - #### Number
-	-  All `size` classes are now applied, including `md` (default).
-		- No longer accepts `xl` value for `size`, instead use `lg`.
-	-  `theme` has been marked as deprecated, use `cdsLayer` instead.
-	<table>
-    <tr>
-    <th>Old:</th>
-    <th>New:</th>
-    </tr>
-    <tr>
-    <td>
-
-    ```html
-	<ibm-number	theme="light" size="xl">
-		...
-	</ibm-number>
-    ```
-
-    </td>
-    <td>
-
-    ```html
-	<div cdsLayer>
-		<cds-number size="lg"></cds-number>
-	</div>
-    ```
-
-    </td>
-    </tr>
-    </table>
+	-  All `size` classes are applied, including `md` (default).
+		- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 
 - #### Pagination Nav
 	- Now wraps icon in `IconButton` component. Additional props (icon button) have been added to allow customization.
@@ -548,7 +521,7 @@ Components not listed have minimal changes and should not effect your migration.
 		- `optionalText` is now `secondaryLabel`
 		- `state` has been removed, instead we have created 2 additional properties `complete` & `invalid` that accept boolean values
 		- `Current` state is now managed via `current` (index in array) input property. All steps preceding `current` are set to `complete` (Complete set to true) & following is set to `incomplete` (complete set to false).
-		- Additionally, icons are now displayed in the following weighted order `current` ->  `invalid` -> `complete` -> `incomplete`
+		- Additionally, icons are displayed in the following weighted order `current` ->  `invalid` -> `complete` -> `incomplete`
 	<table>
     <tr>
     <th>Old:</th>
@@ -628,9 +601,9 @@ Components not listed have minimal changes and should not effect your migration.
     ```html
 	<!-- 
 	Wraps all radios in a fieldset now, 
-	can pass string or template in label
+	can pass string or template in legend
 	-->
-	<ibm-radio-group label="label">
+	<ibm-radio-group legend="label">
 		<ibm-radio>Zero</ibm-radio>
 		<ibm-radio>One</ibm-radio>
 		<ibm-radio>Two</ibm-radio>
@@ -645,81 +618,29 @@ Components not listed have minimal changes and should not effect your migration.
 
 - #### Search
 	- Toolbar search is deprecated & removed in Carbon V11. (Wrapping `ibm-search` in `div.cds--toolbar`)
-	- All `size` classes are now applied, including `md` (default).
-		- No longer accepts `xl` value for `size`, instead use `lg`.
-	- `theme` has been marked as deprecated, use `cdsLayer` instead.
-	<table>
-    <tr>
-    <th>Old:</th>
-    <th>New:</th>
-    </tr>
-    <tr>
-    <td>
-
-    ```html
-	<ibm-search theme="light" size="xl"></ibm-search>
-    ```
-
-    </td>
-    <td>
-
-    ```html
-	<div cdsLayer>
-		<cds-search size="lg"></cds-search>
-	</div>
-    ```
-
-    </td>
-    </tr>
-    </table>
+	- All `size` classes are applied, including `md` (default).
+		- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 
 - #### Select
 	- Now applies disabled styling to label/helper text.
-		- All `size` classes are now applied, including `md` (default).
-			- No longer accepts `xl` value for `size`, instead use `lg`.
+		- All `size` classes are applied, including `md` (default).
+			- [Size option](#size-prop-breaking-change) no longer accepts `xl` value, use `lg` instead.
 	- Custom component `style` have been removed.
-	- `theme` has been marked as deprecated, use `cdsLayer` instead.
-	<table>
-    <tr>
-    <th>Old:</th>
-    <th>New:</th>
-    </tr>
-    <tr>
-    <td>
-
-    ```html
-	<ibm-select theme="light" size="xl">
-		...
-	</ibm-select>
-    ```
-
-    </td>
-    <td>
-
-    ```html
-	<div cdsLayer>
-		<cds-select size="lg">
-			...
-		</cds-select>
-	</div>
-    ```
-
-    </td>
-    </tr>
-    </table>
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 
 - #### Slider
 	- Now applies disabled styling to label/helper text.
 
 - #### Structured List
-	- Improved accessibility, styles are now applied to row on `focus` event.
+	- Improved accessibility, styles are applied to row on `focus` event.
 	- You can now dynamically set `selected` for a List Row
 	- `border` input did not apply any styles hence, has been removed. If you are using this prop, remove it.
 	- You can now align content with margin using `flushed` property
 
 - #### Table #breaking
-	- Drag & drop features (neutrino) has been commented out until Carbon supports it out of the box.
-	- Filter button has been removed from `TableHeadCell` as it was neutrino based.
+	- Drag & drop features from our legacy code base has been commented out until Carbon supports it out of the box.
+	- Filter button has been removed from `TableHeadCell` as it was part of our legacy code base.
 	- We've renamed `change` output to `selectedChange` to allow double binding.
 	- `size` input from `cdsTableHeadCheckbox` & `cdsTableHead` directive has been removed due to the removal in checkbox component. If you're these properties remove them.
  
@@ -743,7 +664,7 @@ Components not listed have minimal changes and should not effect your migration.
 	</ibm-tab-header-group>
 
 	<ibm-tab #content1>
-		Tab Content 1
+		Tab content 1
 	</ibm-tab>
     ```
 
@@ -768,50 +689,21 @@ Components not listed have minimal changes and should not effect your migration.
 
 	- You can now use the new `TabSkeleton` component with `ibm-tab-header-group` to indicate loading (With *ngIf, see storybook).
 
-- #### Theme 
+- #### Theme (directive)
 	- Directive that allows you to set the theme `white`, `g10`, `g90`, `g100` to any element.
 	- Theme resets the layer count to 1 (Starts from 0).
 	- View story & docs for more information.
 
 - #### Tile(s)
-	- We have decided to not add `theme` input prop to ALL of the tiles as it will be removed in next major version, instead use `layer` directive to switch between light & dark theme.
-	- `theme` has been marked as deprecated for ALL tiles, use `cdsLayer` instead.
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 	- You no longer need to remember those long class names! Introduced fold directives for expandable tiles. 
 	- Expandable tile now supports `interactive` content. Simply set `interactive` to `true`.
 
 - #### Time picker & Time picker select
 	- Now applies disabled styling to label text.
-	- `theme` property will be removed in next major version.
+	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
 	- Added `size` input property which accepts `sm`, `md`, & `lg`.
 		- All `size` classes are applied, including `md` (default).
-	<table>
-    <tr>
-    <th>Old:</th>
-    <th>New:</th>
-    </tr>
-    <tr>
-    <td>
-
-    ```html
-	<ibm-timepicker	theme="light" size="xl">
-		...
-	</ibm-timepicker>
-    ```
-
-    </td>
-    <td>
-
-    ```html
-	<div cdsLayer>
-		<cds-timepicker size="lg">
-			...
-		</cds-timepicker>
-	</div>
-    ```
-
-    </td>
-    </tr>
-    </table>
 
 - #### Toggle
 	- Toggle has been completely rewritten to improve accessibility & flexibility of layout
@@ -846,7 +738,7 @@ Components not listed have minimal changes and should not effect your migration.
 
 - #### Tooltip
 	- Tooltips no longer support interactive content, use `Toggletip` for such situations. The API for tooltip has been updated & the component has been rewritten to use the `Popover` component/directive.
-	- Unlike previously, triggers are now predefined for all types of tooltip according to Carbon standards.
+	- Unlike previously, triggers are predefined for all types of tooltip according to Carbon standards.
 		- `Tooltip` opens on mouseenter (or programmatically)
 		- `Tooltip definition` opens on mouse click (or programmatically)
 		- `Toggletip` opens on mouse click (or programmatically)
@@ -985,42 +877,17 @@ Components not listed have minimal changes and should not effect your migration.
 	- #### Header Action (`ibm-header-action`)
 		- Now uses icon buttons component, additional property bindings have been added to customize experience.
 		- `title` property has been removed in favor of `description`
-		<table>
-        <tr>
-        <th>Old:</th>
-        <th>New:</th>
-        </tr>
-        <tr>
-        <td>
 
+		Old:
         ```html
-		<ibm-header>
-			...
-			<ibm-header-global>
-				<ibm-header-action title="action">
-					<svg ibmIcon="fade" size="20"></svg>
-				</ibm-header-action>
-			</ibm-header-global>
-		</ibm-header>
+		<ibm-header-action title="action"></ibm-header-action>
         ```
 
-        </td>
-        <td>
+		New:
+		```html
+		<cds-header-action description="action"></cds-header-action>
+        ``` 
 
-        ```html
-		<cds-header>
-			...
-			<cds-header-global>
-				<cds-header-action description="action">
-					<svg cdsIcon="fade" size="20"></svg>
-				</cds-header-action>
-			</cds-header-global>
-		</cds-header>
-        ```
-
-        </td>
-        </tr>
-        </table>
 
 
 Let us know if you run into any issues with the migration on Slack. We have a few things in the work to improve documentation & storybook experience.
