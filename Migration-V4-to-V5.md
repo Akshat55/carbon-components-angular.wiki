@@ -327,7 +327,8 @@ Components not listed have minimal changes and should not effect your migration.
 	- ##### Dialog service
 		- With changes to Angular 14, `ComponentFactoryResolver` is no longer injected. We now pass the desired component directly to the placeholder service to render.
 	- ##### Overflow menu custom pane
-		- Component has been marked as deprecated and will be removed in future versions of Angular. Instead, use the newly created `Toggletip` or `Popover` components which provide more functionality.
+		- Component has been marked as deprecated and will be removed in future versions of Angular. Instead, use the newly created [Toggletip](https://carbon-angular-next.netlify.app/?path=/story/components-popover--basic) or [Popover](#popover) components which provide more functionality.
+
 		<table>
         <tr>
         <th>Old:</th>
@@ -337,31 +338,32 @@ Components not listed have minimal changes and should not effect your migration.
         <td>
 
         ```html
-			<button
-				[ibmOverflowMenu]="templateRef"
-				[customPane]="true"
-				placement="bottom"
-				[offset]="{ x: -8, y: 0 }">
-				<svg ibmIcon="settings" size="16"></svg>
-			</button>
 			<ng-template #templateRef>
-				<div style="padding: 0 1rem;">
+				<div>
 					TEMPLATE
 				</div>
 			</ng-template>
+			<!-- Content rendered in placeholder -->
+			<button
+				[ibmOverflowMenu]="templateRef"
+				[customPane]="true"
+				placement="bottom">
+				<svg ibmIcon="settings" size="16"></svg>
+			</button>
+			<ibm-placeholder></ibm-placeholder>
         ```
 
         </td>
         <td>
 
         ```html
-		<span cdsToggletipLabel>Label</span>
-		<cds-toggletip>
+		<cds-toggletip align="bottom">
 			<button cdsToggletipButton>
 				<svg ibmIcon="settings" size="16"></svg>
 			</button>
+			<!-- Content is now inline -->
 			<div cdsToggletipContent>
-				<div style="padding: 0 1rem;">
+				<div>
 					TEMPLATE
 				</div>
 			</div>
@@ -484,21 +486,82 @@ Components not listed have minimal changes and should not effect your migration.
 	- ##### Modal Service
 		- No longer have to inject `ComponentFactoryResolver` if you extend modal service due to Angular 14 changes.
 
-- #### Notification #breaking
+- #### Notification
 	- Notification components have been updated to be more accessible out of the box. `inline-notification` (default) & `toast` have the role attribute set to `status` by default, with additional role options of `log` & `alert`.
 	- For notifications requiring actions, use the new `ActionableNotification` component, which has the role attribute set to `alertdialog`.
 	- `info-square` & `warning-alt` types have been added to all notification variants (inline, toast, actionable).
 	- For all notifications, vertical margin have been removed. You can assign the container the new `ibmStack` layout directive to evenly space the notifications.
-	- Due to role changes, `toast` & `inline-notification`, no longer support interactive elements (Links, additional buttons, etc.). It is still possible to pass in buttons if you use templates, however, it is highly recommended you should switch to the new `actionable-notification` component.
+	- Due to role changes, `toast` & `inline-notification`, no longer support interactive elements (Links, additional buttons, etc.). It is still possible to pass in buttons if you use templates, however, it is highly recommended you switch to the new `actionable-notification` component.
 		- ##### Actionable-notification (New)
 			- Supports interactive elements.
 			- Set `notificationObj.variant` to `inline` or `toast` to enable respective styling variation.
 			- Like toast & inline-notifcation, there are directives to help build custom actionable notifications (`ActionableTitle`, `ActionableSubtitle`, `ActionableButton`).
+			- View demos at Carbon Angular [storybook](https://carbon-angular-next.netlify.app/?path=/story/components-notification--inline-notification) 
+
+		<table>
+        <tr>
+        <th>Old:</th>
+        <th>New:</th>
+        </tr>
+        <tr>
+        <td>
+
+        ```html
+		<ibm-notification 
+			[notificationObj]="{
+				type: 'success',
+				title: 'Sample notification',
+				message: 'Sample success message',
+				actions: actions
+			}">
+		</ibm-notification>
+        ```
+
+		```ts
+		actionSubject = new Subject<any>();
+		actions = [
+			{
+				text: "Action",
+				click: this.actionSubject
+			}
+		]
+		```
+
+        </td>
+        <td>
+
+        ```html
+		<cds-actionable-notification
+			[notificationObj]="{
+				variant: 'inline'
+				type: 'success',
+				title: 'Sample notification',
+				message: 'Sample success message'
+			}">
+		</cds-actionable-notification>
+        ```
+
+		```ts
+		actionSubject = new Subject<any>();
+		actions = [
+			{
+				text: "Action",
+				click: this.actionSubject
+			}
+		]
+		```
+
+        </td>
+        </tr>
+        </table>
+		
+
+
 		- ##### Notification (Inline)
-			- Interactive elements should **NOT** be used with this component.
+			- Interactive elements should **NOT** be used with this component, use [actionable notification](#actionable-notification-new).
 			- Now has two selectors, `ibm-inline-notification` & `ibm-notification`.
 		- ##### Toast
-			- Interactive elements should **NOT** be used with this component.
+			- Interactive elements should **NOT** be used with this component, use [actionable notification](#actionable-notification-new).
 
 - #### Number
 	-  All `size` classes are applied, including `md` (default).
@@ -511,7 +574,7 @@ Components not listed have minimal changes and should not effect your migration.
 - #### Popover
 	- Popover directive & popover content component.
 	- Content that layers over all other elements on page. The logic for all tooltips is based off the popover component. All tooltips extend popover.
-	- For more information view [carbondesignsystem](https://carbondesignsystem.com/components/popover/usage/) or see storybook for usage in Angular. 
+	- For more information view [carbondesignsystem](https://carbondesignsystem.com/components/popover/usage/) or see [storybook](https://carbon-angular-next.netlify.app/?path=/story/components-popover--basic) for usage in Angular. 
 
 - #### Progress Indicator
 	- Tooltips are no longer supported in V11, `tooltip` has been removed from `Step` interface.
@@ -680,7 +743,7 @@ Components not listed have minimal changes and should not effect your migration.
 
 - #### Table
 	- Drag & drop features from our legacy code base has been commented out until Carbon supports it out of the box.
-	
+
 	- Filter button has been removed from `TableHeadCell` as it was part of our legacy code base.
 
 	- We've renamed `change` output to `selectedChange` to allow double binding for TableCheckbox component (`ibmTableCheckbox`/`cdsTableCheckbox`).
