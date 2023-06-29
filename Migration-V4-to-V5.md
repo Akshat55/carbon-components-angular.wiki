@@ -2,11 +2,12 @@
 ## General
 
 Ivy is here! Angular project has been updated from v7 to v14. Going forward only angular versions v14 and above will be supported and with, we have enabled partial ivy compilation.
-  - With this change, angular switches from `node-sass` to `sass` (dart)
+	- With this change, angular switches from `node-sass` to `sass` (dart)
 - IE is no longer supported, hence IE specific keys ('Down', 'Esc', 'Up', etc.) & conditions have been removed.
 - Peer dependencies now list `@carbon/styles` instead of `carbon-components` package.
 	- To get started with dart sass, checkout the `@carbon/styles` [documentations](https://github.com/carbon-design-system/carbon/blob/main/packages/styles/docs/sass.md#using-the-grid).
 	- All class prefixes within components have been updated from `bx--` to `cds--`, an abbreviation of **C**arbon **D**esign **S**ystem.
+- You can view the migration guide from `carbon-components` to `@carbon/styles` [here](https://github.com/carbon-design-system/carbon/blob/main/docs/migration/v11.md#carbon-components).
 
 
 ## @Carbon/icons-angular
@@ -101,7 +102,7 @@ Components not listed have minimal changes and should not effect your migration.
 		- `type` (Button type), no longer accepts `toolbar-action` as a value as it was not used in v4.
 		- Button directive no longer supports assistive text (tooltips for icon), hence `hasAssistiveText`, `assistiveTextPlacement`, `assistiveTextAlignment` input properties have been removed, if you use these options switch to Icon button.
 
-	- #### Icon button (New)
+	- #### Icon button
 
         <table>
         <tr>
@@ -209,8 +210,8 @@ Components not listed have minimal changes and should not effect your migration.
 
         ```html
 		<ibm-checkbox
-			aria-label=""
-			aria-labelledby="">
+			aria-label="Label"
+			ariaLabelledby="label-id-1">
 			Checkbox
 		</ibm-checkbox>
         ```
@@ -220,8 +221,8 @@ Components not listed have minimal changes and should not effect your migration.
 
         ```html
 		<cds-checkbox
-			ariaLabel=""
-			ariaLabelledby="">
+			ariaLabel="Label"
+			ariaLabelledby="label-id-1">
 			Checkbox
 		</cds-checkbox>
         ```
@@ -469,7 +470,7 @@ Components not listed have minimal changes and should not effect your migration.
 - #### Layer
 	- A directive that applies layering style to the element it is applied to. This component is an alternative way to apply `light` & `dark` theme to components. You'll notice that going forward, `theme` input has been marked as deprecated for _**most**_ components.
 	- Setting level via `ibmLayer` input will automatically update child levels.
-	- View storybook for more information.
+	- View [storybook](https://carbon-angular-next.netlify.app/?path=/story/components-layer--basic) for more information.
 
 - ##### Layout
 	- Utility directive(s) to help with layout. `cdsStack` directive enables you to use the spacing scale to determine the gap between each stack item.
@@ -613,6 +614,45 @@ Components not listed have minimal changes and should not effect your migration.
 
     </td>
     </tr>
+
+    <tr>
+    <td>
+
+    ```html
+	<fieldset class="bx--fieldset">
+		<legend class="bx--label">
+			Label 
+			<svg cdsIcon="fade"></svg>
+		</legend>
+		<ibm-radio-group>
+			<ibm-radio>Zero</ibm-radio>
+			<ibm-radio>One</ibm-radio>
+			<ibm-radio>Two</ibm-radio>
+			<ibm-radio>Three</ibm-radio>
+		</ibm-radio-group>
+	</fieldset>
+    ```
+
+    </td>
+    <td>
+
+    ```html
+	<!-- Example with template -->
+	<ng-template #radioLegend>
+		Label 
+		<svg cdsIcon="fade"></svg>
+	</ng-template>
+	<ibm-radio-group legend="radioLegend">
+		<ibm-radio>Zero</ibm-radio>
+		<ibm-radio>One</ibm-radio>
+		<ibm-radio>Two</ibm-radio>
+		<ibm-radio>Three</ibm-radio>
+	</ibm-radio-group>
+    ```
+
+    </td>
+    </tr>
+
     </table>
 
 
@@ -638,10 +678,42 @@ Components not listed have minimal changes and should not effect your migration.
 	- `border` input did not apply any styles hence, has been removed. If you are using this prop, remove it.
 	- You can now align content with margin using `flushed` property
 
-- #### Table #breaking
+- #### Table
 	- Drag & drop features from our legacy code base has been commented out until Carbon supports it out of the box.
+	
 	- Filter button has been removed from `TableHeadCell` as it was part of our legacy code base.
-	- We've renamed `change` output to `selectedChange` to allow double binding.
+
+	- We've renamed `change` output to `selectedChange` to allow double binding for TableCheckbox component (`ibmTableCheckbox`/`cdsTableCheckbox`).
+
+	<table>
+    <tr>
+    <th>Old:</th>
+    <th>New:</th>
+    </tr>
+    <tr>
+    <td>
+
+    ```html
+	<td
+		ibmTableCheckbox
+		(change)="onSelectionChange()">
+	</td>
+    ```
+
+    </td>
+    <td>
+
+    ```html
+	<td
+		cdsTableCheckbox
+		(selectedChange)="onSelectionChange()">
+	</td>
+    ```
+
+    </td>
+    </tr>
+    </table>
+
 	- `size` input from `cdsTableHeadCheckbox` & `cdsTableHead` directive has been removed due to the removal in checkbox component. If you're these properties remove them.
  
 - #### Tabs
@@ -687,16 +759,16 @@ Components not listed have minimal changes and should not effect your migration.
     </tr>
     </table>
 
-	- You can now use the new `TabSkeleton` component with `ibm-tab-header-group` to indicate loading (With *ngIf, see storybook).
+	- You can now use the new `TabSkeleton` component with `ibm-tab-header-group` to indicate loading (With *ngIf, see [storybook](https://carbon-angular-next.netlify.app/?path=/story/components-tabs--skeleton)).
 
 - #### Theme (directive)
-	- Directive that allows you to set the theme `white`, `g10`, `g90`, `g100` to any element.
+	- Directive that allows you to set the theme `white`, `g10`, `g90`, `g100` to any element. All elements within the container will have the theme styles applied.
 	- Theme resets the layer count to 1 (Starts from 0).
-	- View story & docs for more information.
+	- View [storybook](https://carbon-angular-next.netlify.app/?path=/story/components-theme--basic) for more information.
 
 - #### Tile(s)
 	- [Theme](#theme-prop) has been marked as deprecated, use `cdsLayer` instead.
-	- You no longer need to remember those long class names! Introduced fold directives for expandable tiles. 
+	- You no longer need to remember those long class names! Introduced fold directives for [expandable tiles](https://carbon-angular-next.netlify.app/?path=/story/components-tiles-expandable--basic). 
 	- Expandable tile now supports `interactive` content. Simply set `interactive` to `true`.
 
 - #### Time picker & Time picker select
@@ -709,7 +781,7 @@ Components not listed have minimal changes and should not effect your migration.
 	- Toggle has been completely rewritten to improve accessibility & flexibility of layout
 	- In previous version, `<input type="checkbox">` was used, this has now been switched to `<button role="switch">`
 	- `ToggleChange` class is now removed
-	- `change` event has been removed, now use `checkedChange` (Same as checkbox) or simply double bind!
+	- `change` event has been removed, now use `checkedChange` (Same as [checkbox](#checkbox)) or simply double bind!
 	<table>
     <tr>
     <th>Old:</th>
@@ -804,7 +876,7 @@ Components not listed have minimal changes and should not effect your migration.
 
 	- #### Icon Tooltip - `ibm-tooltip-icon` (Removed)
 		- Due to accessibility issues, this component has been removed.
-		- You can use the new `Tooltip` or `Icon button` component as a replacement.
+		- You can use the new `Tooltip` or [Icon button](#icon-button) component as a replacement.
 		<table>
         <tr>
         <th>Old:</th>
